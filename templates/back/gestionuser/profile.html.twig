@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<section class="page-title-section" style="background-image: url('{{ asset('images/backgrounds/page-title.jpg') }}'); background-size: cover; background-position: center; position: relative; padding: 80px 0;">
+  <div class="overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4);"></div>
+</section>
+
+<!-- Container Principal -->
+<div class="container my-5">
+
+  <!-- Profil Utilisateur -->
+  <div class="card mb-4 shadow-lg animated fadeInUp" style="transition: transform 0.3s ease; border-radius: 15px;">
+    <div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h4 class="mb-3 text-primary">
+            {{ utilisateur.nom }} {{ utilisateur.prenomUser }}
+            <span data-bs-toggle="tooltip" data-bs-placement="right" title="Verified">
+              <small class="fa fa-check-circle text-success" data-fa-transform="shrink-4 down-2"></small>
+            </span>
+          </h4>
+          <div class="d-flex justify-content-end">
+            {{ form_start(form) }}
+            {{ form_end(form) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Détails Utilisateur -->
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card mb-3 shadow-sm animated slideInUp">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Détails</h4>
+        </div>
+        <div class="card-body text-justify">
+          <div class="collapse show" id="profile-intro">
+            <p class="mt-3 text-1000">
+              <strong>Nom et Prénom :</strong><span>{{ utilisateur.nom }} {{ utilisateur.prenomUser }}</span>
+            </p>
+            <p class="mt-3 text-1000">
+              <strong>Adresse E-mail :</strong><span>{{ utilisateur.email }}</span>
+            </p>
+          </div>
+        </div>
+        <div class="card-footer bg-light p-0 border-top">
+          <button class="btn btn-link d-block w-100 btn-intro-collapse" type="button" data-bs-toggle="collapse" data-bs-target="#profile-intro" aria-expanded="true" aria-controls="profile-intro">
+            Show <span class="less">less<span class="fas fa-chevron-up ms-2 fs--2"></span></span><span class="full">full<span class="fas fa-chevron-down ms-2 fs--2"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="card mb-3 shadow-sm animated fadeInLeft">
+        <div class="card-header bg-light d-flex justify-content-between">
+          <h5 class="mb-0">Annonces</h5><a class="font-sans-serif" href="events.html.twig">Tous les logs</a>
+        </div>
+        <div class="card-body fs--1 p-0">
+          <a class="border-bottom-0 notification rounded-0 border-x-0 border border-300" href="#!">
+            <div class="notification-avatar">
+              <div class="avatar avatar-xl me-3">
+                <div class="avatar-emoji rounded-circle"><span role="img" aria-label="Emoji">🎁</span></div>
+              </div>
+            </div>
+            <div class="notification-body">
+              <p class="mb-1"><strong>Jennifer Kent</strong> Congratulated <strong>Anthony Hopkins</strong></p>
+              <span class="notification-time">November 13, 5:00 AM</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    
+
+  <!-- Section des Boutons -->
+  <div class="d-flex justify-content-between mt-4">
+    
+  </div>
+
+</div>
+
+<!-- Bouton de Déconnexion -->
+<div class="d-flex justify-content-center mt-4">
+  <a href="{{ path('app_logout') }}" class="btn btn-danger btn-lg rounded-pill shadow-sm transition-all">
+    <i class="fas fa-sign-out-alt"></i> Déconnexion
+  </a>
+</div>
+<br><br><br><br><br><br><br>
+
+{% endblock %}
+
+{% block stylesheets %}
+  <style>
+    .transition-all {
+      transition: all 0.3s ease;
+    }
+
+    .transition-all:hover {
+      transform: scale(1.05);
+      background-color: #e9a800;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+  </style>
+{% endblock %}

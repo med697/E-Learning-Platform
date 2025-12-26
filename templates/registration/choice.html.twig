@@ -1,0 +1,22 @@
+{# templates/registration/choice.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Register Choice{% endblock %}
+
+{% block body %}
+<section class="page-title-section overlay" style="background-image: url('images/backgrounds/page-title.jpg'); background-size: cover; background-position: center; height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="register-choice-container text-center" style="background: rgba(255, 255, 255, 0.8); padding: 40px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); max-width: 500px; width: 100%;">
+        <h1 class="register-title" style="font-size: 2.5rem; color: #333; margin-bottom: 20px; font-weight: bold;">Join Us!</h1>
+        <p class="register-description" style="font-size: 1.2rem; color: #555; margin-bottom: 30px;">Select your role to get started:</p>
+        <div class="register-buttons">
+            <a href="{{ path('app_register_student') }}" class="btn btn-primary" style="display: block; background-color: #007bff; color: #fff; padding: 12px 20px; font-size: 1rem; border-radius: 6px; margin-bottom: 15px; text-decoration: none; transition: all 0.3s;">
+                <i class="fas fa-user-graduate" style="margin-right: 10px;"></i> Register as Student
+            </a>
+            <a href="{{ path('app_register_teacher') }}" class="btn btn-secondary" style="display: block; background-color: #6c757d; color: #fff; padding: 12px 20px; font-size: 1rem; border-radius: 6px; text-decoration: none; transition: all 0.3s;">
+                <i class="fas fa-chalkboard-teacher" style="margin-right: 10px;"></i> Register as Teacher
+            </a>
+        </div>
+    </div>
+</section>
+
+{%endblock%}
